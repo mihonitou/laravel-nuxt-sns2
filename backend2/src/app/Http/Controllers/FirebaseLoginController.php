@@ -49,37 +49,11 @@ class FirebaseLoginController extends Controller
 
     public function me(Request $request)
     {
-        $idToken = $request->bearerToken();
+        $user = $request->input('auth_user');
 
-        if (!$idToken) {
-            return response()->json(['message' => 'No token'], 401);
-        }
-
-        try {
-            $factory = (new \Kreait\Firebase\Factory)
-                ->withServiceAccount('/var/www/storage/app/firebase/serviceAccountKey.json')
-                ->withProjectId('laravel-nuxt-sns2');
-
-            $auth = $factory->createAuth();
-
-            $verifiedIdToken = $auth->verifyIdToken($idToken);
-
-            $uid = $verifiedIdToken->claims()->get('sub');
-
-            $user = \App\Models\User::where('firebase_uid', $uid)->first();
-
-            if (!$user) {
-                return response()->json(['message' => 'User not found'], 404);
-            }
-
-            return response()->json([
-                'user' => $user
-            ]);
-        } catch (\Exception $e) {
-            return response()->json([
-                'message' => 'Unauthorized'
-            ], 401);
-        }
+        return response()->json([
+            'user' => $user
+        ]);
     }
 
 }

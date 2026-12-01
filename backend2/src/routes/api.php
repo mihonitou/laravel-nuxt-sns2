@@ -32,7 +32,7 @@ Route::post('/firebase-login', [FirebaseLoginController::class, 'login']);
 
 Route::get('/posts', [PostController::class, 'index']); // ←追加
 
-Route::post('/me', [FirebaseLoginController::class, 'me']); // ←外す
+Route::get('/me', [FirebaseLoginController::class, 'me'])->middleware(\App\Http\Middleware\FirebaseAuth::class);
 
 Route::post('/posts', [PostController::class, 'store'])->middleware(\App\Http\Middleware\FirebaseAuth::class);
 

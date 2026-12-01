@@ -34,7 +34,7 @@ onMounted(() => {
 
       // Laravelへ
       const me: any = await $fetch("http://localhost/api/me", {
-        method: "POST",
+        method: "GET",
         headers: {
           Authorization: `Bearer ${idToken}`
         }
