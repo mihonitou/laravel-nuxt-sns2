@@ -14,7 +14,7 @@ const { user, setUser } = useAuth()
 
 const post = ref<any>(null)
 const comments = ref<any[]>([])
-const newCommentAuthor = ref('')
+
 
 const commentSchema = yup.object({
   content: yup
@@ -87,7 +87,7 @@ onMounted(async () => {
       const me: any = await $fetch(
         `${config.public.apiBaseUrl}/api/me`,
         {
-          method: "POST",
+          method: "GET",
           headers: {
             Authorization: `Bearer ${idToken}`
           }
@@ -152,10 +152,12 @@ onMounted(async () => {
       <div class="comment-form">
         <input
           type="text"
-          v-model="newCommentAuthor"
+          :value="user?.name ?? ''"
           class="comment-input"
           placeholder="ユーザーネーム"
+          readonly
         />
+
         <textarea
         v-model="newComment"
         class="comment-input"
